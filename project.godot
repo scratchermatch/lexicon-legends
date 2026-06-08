@@ -13,7 +13,8 @@ config_version=5
 config/name="Lexicon Legend"
 run/main_scene="uid://b8fbvtwywp1ll"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0.030073354, 0.730178, 1)
+boot_splash/image="uid://cl82uj41i4ub3"
 
 [autoload]
 

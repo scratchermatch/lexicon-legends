@@ -19,6 +19,7 @@ func _ready() -> void:
 		"wait": %WaitingRoom,
 		"join_wait": %JoinWaitMenu,
 		"patch": %PatchNotesMenu,
+		"credits": %CreditsMenu,
 	}
 	switch_menu("main")
 
@@ -86,7 +87,7 @@ func _on_config_confirm_button_pressed() -> void:
 	if %GameConfigMenu.came_from == "main":
 		# i.e. they selected singleplayer
 		Multiplayer.host_game(Settings.DEFAULT_PORT, 1)
-		Multiplayer.add_player(1, %Username.text, %Tagline.text)
+		Multiplayer.add_player(1, %Username.text, %Tagline.text.substr(0, 100).replace("\n", ""))
 		await GameState.get_next_board()
 		MatchController.switch_to_game_scene()
 	else:
@@ -97,7 +98,7 @@ func _on_join_game_button_pressed() -> void:
 		%WaitingRoomButtonHBox.visible = true
 		Multiplayer.host_game(int(%Port.value), int(%MaxPlayers.value))
 		switch_menu("wait")
-		Multiplayer.add_player(1, %Username.text, %Tagline.text)
+		Multiplayer.add_player(1, %Username.text, %Tagline.text.substr(0, 100).replace("\n", ""))
 	elif %JoinMenu.came_from == "multiplayer":
 		%WaitingRoomButtonHBox.visible = false
 		Multiplayer.join_game(%JoinIPAddress.text, int(%JoinPort.value))
@@ -105,7 +106,7 @@ func _on_join_game_button_pressed() -> void:
 		print("A grave error has occured")
 
 func _on_connected_to_server():
-	Multiplayer.request_join.rpc_id(1, %Username.text, %Tagline.text)
+	Multiplayer.request_join.rpc_id(1, %Username.text, %Tagline.text.substr(0, 100).replace("\n", ""))
 	switch_menu("wait")
 
 func _on_waiting_room_back_button_pressed() -> void:
@@ -142,4 +143,10 @@ func _on_patch_notes_button_pressed() -> void:
 	switch_menu("patch")
 
 func _on_patch_back_button_pressed() -> void:
+	switch_menu("main")
+
+func _on_credits_button_pressed() -> void:
+	switch_menu("credits")
+
+func _on_credits_back_button_pressed() -> void:
 	switch_menu("main")
