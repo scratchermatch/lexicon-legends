@@ -1,0 +1,736 @@
+[gd_scene format=3 uid="uid://b8fbvtwywp1ll"]
+
+[ext_resource type="Script" uid="uid://bo55px4gkb5gv" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://b8rfu81pgh3n" path="res://scenes/letter.tscn" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://dhlstngummeq1" path="res://scripts/hover_letter.gd" id="3_bqqt6"]
+[ext_resource type="Script" uid="uid://xk1smbtoeqlm" path="res://scripts/host_menu.gd" id="4_wu84c"]
+[ext_resource type="Script" uid="uid://yrm203wteiiv" path="res://scripts/join_menu.gd" id="5_8ln24"]
+[ext_resource type="Script" uid="uid://wc6plxdrg155" path="res://scripts/game_config_menu.gd" id="6_rtw2f"]
+[ext_resource type="Script" uid="uid://ctovbqumpk2jl" path="res://scripts/waiting_room.gd" id="7_oa1go"]
+[ext_resource type="Script" uid="uid://dg0xo2numb2b4" path="res://scenes/join_wait_label.gd" id="8_tbmy8"]
+
+[node name="MainMenu" type="Control" unique_id=1486254382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="Main" type="Control" parent="." unique_id=1090579188]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main" unique_id=1766738945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/VBoxContainer" unique_id=1127320959]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[wave amp=30 freq=2.5 connected=1]
+[center]
+[font_size=54]
+[outline_size=3][outline_color=#1a1033]
+[color=#f6d365]Lexicon[/color] [color=#6fdcff]Legends[/color]
+[/outline_color][/outline_size]
+[/font_size]
+
+[font_size=14]
+[color=#cfcfff][i]Forge words • Claim glory[/i][/color]
+[/font_size]
+[/center]
+[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Main/VBoxContainer" unique_id=1771749532]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="SingleplayerButton" type="Button" parent="Main/VBoxContainer/HBoxContainer" unique_id=1225245352]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Singleplayer"
+
+[node name="MultiplayerButton" type="Button" parent="Main/VBoxContainer/HBoxContainer" unique_id=1715768834]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Multiplayer"
+
+[node name="ExitButton" type="Button" parent="Main/VBoxContainer/HBoxContainer" unique_id=1736519591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "exit
+(pls no)"
+
+[node name="I" parent="Main" unique_id=1668839843 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = -114.00003
+offset_top = -268.0
+offset_right = -24.0
+offset_bottom = -178.0
+rotation = 0.3403392
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/I/CenterContainer" parent_id_path=PackedInt32Array(1668839843, 1073433419) index="0" unique_id=956333844]
+text = "I"
+
+[node name="X" parent="Main" unique_id=1147711689 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = -454.0
+offset_top = 15.0
+offset_right = -364.0
+offset_bottom = 105.0
+rotation = -0.7941248
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/X/CenterContainer" parent_id_path=PackedInt32Array(1147711689, 1073433419) index="0" unique_id=956333844]
+text = "X"
+
+[node name="PointsLabel" parent="Main/X" index="1" unique_id=1312608181]
+text = "8 "
+
+[node name="N" parent="Main" unique_id=2112397155 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = 393.0
+offset_top = -185.0
+offset_right = 483.0
+offset_bottom = -95.0
+rotation = -0.85695666
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/N/CenterContainer" parent_id_path=PackedInt32Array(2112397155, 1073433419) index="0" unique_id=956333844]
+text = "N"
+
+[node name="E" parent="Main" unique_id=336584337 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = 358.0
+offset_top = 66.0
+offset_right = 448.0
+offset_bottom = 156.0
+rotation = -0.3281219
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/E/CenterContainer" parent_id_path=PackedInt32Array(336584337, 1073433419) index="0" unique_id=956333844]
+text = "E"
+
+[node name="L" parent="Main" unique_id=328758664 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = -234.0
+offset_top = 53.99997
+offset_right = -144.0
+offset_bottom = 143.99997
+rotation = 0.20071286
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/L/CenterContainer" parent_id_path=PackedInt32Array(328758664, 1073433419) index="0" unique_id=956333844]
+text = "L"
+
+[node name="O" parent="Main" unique_id=153463544 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = 168.99994
+offset_top = -270.0
+offset_right = 258.99994
+offset_bottom = -180.00002
+rotation = 0.13962634
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/O/CenterContainer" parent_id_path=PackedInt32Array(153463544, 1073433419) index="0" unique_id=956333844]
+text = "O"
+
+[node name="C" parent="Main" unique_id=1843137333 instance=ExtResource("1_l6cm7")]
+layout_mode = 1
+offset_left = -519.0001
+offset_top = -258.0
+offset_right = -429.00012
+offset_bottom = -168.0
+rotation = -0.27925268
+script = ExtResource("3_bqqt6")
+float_speed = 2.0
+float_amount = 10.0
+
+[node name="LetterLabel" parent="Main/C/CenterContainer" parent_id_path=PackedInt32Array(1843137333, 1073433419) index="0" unique_id=956333844]
+text = "C"
+
+[node name="PointsLabel" parent="Main/C" index="1" unique_id=1312608181]
+text = "3 "
+
+[node name="VersionLabel" type="RichTextLabel" parent="Main" unique_id=792295367]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+bbcode_enabled = true
+text = "Version 0.3.1  "
+fit_content = true
+autowrap_mode = 0
+
+[node name="PatchNotesButton" type="Button" parent="Main" unique_id=1964353763]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -109.0
+offset_top = 23.0
+offset_right = -7.0
+offset_bottom = 54.0
+grow_horizontal = 0
+text = "Patch Notes"
+
+[node name="MultiplayerMain" type="VBoxContainer" parent="." unique_id=1333513840]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HostButton" type="Button" parent="MultiplayerMain" unique_id=674982498]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+text = "Host Game"
+
+[node name="JoinButton" type="Button" parent="MultiplayerMain" unique_id=391438920]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+text = "Join Game"
+
+[node name="MultiplayerBackButton" type="Button" parent="MultiplayerMain" unique_id=824563132]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+text = "Back"
+
+[node name="HostMenu" type="MarginContainer" parent="." unique_id=503581755]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("4_wu84c")
+
+[node name="HostMenu" type="VBoxContainer" parent="HostMenu" unique_id=1219443291]
+layout_mode = 2
+
+[node name="HostMenuLabel" type="Label" parent="HostMenu/HostMenu" unique_id=1020071931]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Host Settings"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HostMenu/HostMenu" unique_id=1461891641]
+layout_mode = 2
+
+[node name="HostSettingsHBox" type="HBoxContainer" parent="HostMenu/HostMenu" unique_id=448944906]
+layout_mode = 2
+
+[node name="LabelsVBox" type="VBoxContainer" parent="HostMenu/HostMenu/HostSettingsHBox" unique_id=275491122]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HostIPLabel" type="Label" parent="HostMenu/HostMenu/HostSettingsHBox/LabelsVBox" unique_id=716374519]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Hosting Game On:"
+
+[node name="PortLabel" type="Label" parent="HostMenu/HostMenu/HostSettingsHBox/LabelsVBox" unique_id=2044405467]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Port: "
+
+[node name="MaxPlayersLabel" type="Label" parent="HostMenu/HostMenu/HostSettingsHBox/LabelsVBox" unique_id=1153555246]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Maximum Players: "
+
+[node name="ValuesVBox" type="VBoxContainer" parent="HostMenu/HostMenu/HostSettingsHBox" unique_id=1375703493]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HostIP" type="Label" parent="HostMenu/HostMenu/HostSettingsHBox/ValuesVBox" unique_id=1880125320]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "192.168.0.1"
+
+[node name="Port" type="SpinBox" parent="HostMenu/HostMenu/HostSettingsHBox/ValuesVBox" unique_id=234807445]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 49152.0
+max_value = 65535.0
+value = 51234.0
+rounded = true
+allow_lesser = true
+
+[node name="MaxPlayers" type="SpinBox" parent="HostMenu/HostMenu/HostSettingsHBox/ValuesVBox" unique_id=522468819]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 2.0
+max_value = 1000.0
+value = 10.0
+rounded = true
+
+[node name="HostButtonHBox" type="HBoxContainer" parent="HostMenu/HostMenu" unique_id=1747300337]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="HostBackButton" type="Button" parent="HostMenu/HostMenu/HostButtonHBox" unique_id=312312057]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="StartHostedGameButton" type="Button" parent="HostMenu/HostMenu/HostButtonHBox" unique_id=1729588277]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 24
+text = "Host Game"
+
+[node name="JoinMenu" type="MarginContainer" parent="." unique_id=1365090205]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("5_8ln24")
+
+[node name="StartOptionsVBox" type="VBoxContainer" parent="JoinMenu" unique_id=1250754652]
+layout_mode = 2
+
+[node name="StartOptionsLabel" type="Label" parent="JoinMenu/StartOptionsVBox" unique_id=384724351]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Joining Game"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="JoinMenu/StartOptionsVBox" unique_id=261483623]
+layout_mode = 2
+
+[node name="StartOptionsVBox" type="HBoxContainer" parent="JoinMenu/StartOptionsVBox" unique_id=1895933204]
+layout_mode = 2
+
+[node name="LabelsVBox" type="VBoxContainer" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox" unique_id=2023990946]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HostIPLabel" type="Label" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/LabelsVBox" unique_id=593212867]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "IP Address:"
+
+[node name="PortLabel" type="Label" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/LabelsVBox" unique_id=1017336027]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Port"
+
+[node name="UsernameLabel" type="Label" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/LabelsVBox" unique_id=1753258125]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Username:"
+
+[node name="TaglineLabel" type="Label" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/LabelsVBox" unique_id=1427627209]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tagline:"
+
+[node name="ValuesVBox" type="VBoxContainer" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox" unique_id=1467922148]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="JoinIPAddress" type="LineEdit" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/ValuesVBox" unique_id=73573513]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "192.168.0.200"
+
+[node name="JoinPort" type="SpinBox" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/ValuesVBox" unique_id=2070645994]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 49152.0
+max_value = 65535.0
+value = 51234.0
+rounded = true
+allow_lesser = true
+
+[node name="Username" type="LineEdit" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/ValuesVBox" unique_id=1642028075]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Username"
+max_length = 30
+
+[node name="Tagline" type="TextEdit" parent="JoinMenu/StartOptionsVBox/StartOptionsVBox/ValuesVBox" unique_id=275729760]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+placeholder_text = "Enter tagline here..."
+
+[node name="JoinButtonHBox" type="HBoxContainer" parent="JoinMenu/StartOptionsVBox" unique_id=1326997871]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="JoinBackButton" type="Button" parent="JoinMenu/StartOptionsVBox/JoinButtonHBox" unique_id=1991801872]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="JoinGameButton" type="Button" parent="JoinMenu/StartOptionsVBox/JoinButtonHBox" unique_id=1461663933]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 24
+text = "Join Game"
+
+[node name="GameConfigMenu" type="MarginContainer" parent="." unique_id=1107719521]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("6_rtw2f")
+
+[node name="GameConfigVBox" type="VBoxContainer" parent="GameConfigMenu" unique_id=411464314]
+layout_mode = 2
+
+[node name="GameConfigLabel" type="Label" parent="GameConfigMenu/GameConfigVBox" unique_id=871286436]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Game Configuration"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="GameConfigMenu/GameConfigVBox" unique_id=885297708]
+layout_mode = 2
+
+[node name="StartOptionsVBox" type="HBoxContainer" parent="GameConfigMenu/GameConfigVBox" unique_id=1038020292]
+layout_mode = 2
+
+[node name="LabelsVBox" type="VBoxContainer" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox" unique_id=1590261511]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameTimerLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=593070593]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Game Timer:"
+
+[node name="ResultsTimerLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=149447371]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Results Timer:"
+
+[node name="LeaderboardTimerLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=967659022]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Leaderboard Timer:"
+
+[node name="HSeparator" type="HSeparator" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=1660132557]
+layout_mode = 2
+
+[node name="MinWordsLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=1693221303]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Minimum Words Per Board:"
+
+[node name="MinMaxScoreLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=1054811274]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Minimum Value of Best Word:"
+
+[node name="MinUsesLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=35240567]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Minimum Uses Per Letter:"
+
+[node name="HSeparator2" type="HSeparator" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=562189921]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BoardSizeLabel" type="Label" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/LabelsVBox" unique_id=306377004]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Board Size:"
+
+[node name="ValuesVBox" type="VBoxContainer" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox" unique_id=971820666]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="GameTimer" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=123568507]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 15.0
+max_value = 300.0
+value = 150.0
+rounded = true
+allow_greater = true
+suffix = "Seconds"
+
+[node name="ResultsTimer" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=576325816]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 5.0
+max_value = 120.0
+value = 30.0
+rounded = true
+allow_greater = true
+suffix = "Seconds"
+
+[node name="LeaderboardTimer" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=1320376587]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 5.0
+max_value = 120.0
+value = 30.0
+rounded = true
+allow_greater = true
+suffix = "Seconds"
+
+[node name="HSeparator" type="HSeparator" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=2136609142]
+layout_mode = 2
+
+[node name="MinWords" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=221236605]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 50.0
+max_value = 300.0
+value = 100.0
+rounded = true
+allow_greater = true
+suffix = "Words"
+
+[node name="MinMaxScore" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=636241703]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 5.0
+value = 50.0
+rounded = true
+allow_greater = true
+suffix = "Points"
+
+[node name="MinUses" type="SpinBox" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=193821947]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 5.0
+value = 2.0
+rounded = true
+allow_greater = true
+suffix = "Uses"
+
+[node name="HSeparator2" type="HSeparator" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=1324166010]
+layout_mode = 2
+
+[node name="BoardSize" type="OptionButton" parent="GameConfigMenu/GameConfigVBox/StartOptionsVBox/ValuesVBox" unique_id=1401736945]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "4x4"
+popup/item_0/id = 0
+popup/item_1/text = "5x5"
+popup/item_1/id = 1
+
+[node name="ConfigButtonHBox" type="HBoxContainer" parent="GameConfigMenu/GameConfigVBox" unique_id=2086725027]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="ConfigBackButton" type="Button" parent="GameConfigMenu/GameConfigVBox/ConfigButtonHBox" unique_id=1276827479]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="ConfigConfirmButton" type="Button" parent="GameConfigMenu/GameConfigVBox/ConfigButtonHBox" unique_id=416007930]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 24
+text = "Confirm"
+
+[node name="WaitingRoom" type="PanelContainer" parent="." unique_id=1075112394]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_oa1go")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WaitingRoom" unique_id=358821786]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="WaitingRoom/VBoxContainer" unique_id=657139034]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Waiting Room"
+horizontal_alignment = 1
+
+[node name="PlayerScroll" type="ScrollContainer" parent="WaitingRoom/VBoxContainer" unique_id=1481377124]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="WaitingRoom/VBoxContainer/PlayerScroll" unique_id=1304292594]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlayerNameVBox" type="VBoxContainer" parent="WaitingRoom/VBoxContainer/PlayerScroll/MarginContainer" unique_id=757287562]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WaitingRoomButtonHBox" type="HBoxContainer" parent="WaitingRoom/VBoxContainer" unique_id=44161915]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WaitingRoomBackButton" type="Button" parent="WaitingRoom/VBoxContainer/WaitingRoomButtonHBox" unique_id=752997428]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Christmas is Cancelled"
+
+[node name="WaitingRoomStartButton" type="Button" parent="WaitingRoom/VBoxContainer/WaitingRoomButtonHBox" unique_id=1911379730]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Everyone is here"
+
+[node name="JoinWaitMenu" type="PanelContainer" parent="." unique_id=843622995]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="JoinWaitMenu" unique_id=103384]
+layout_mode = 2
+
+[node name="JoinWaitLabel" type="Label" parent="JoinWaitMenu/CenterContainer" unique_id=49260252]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+script = ExtResource("8_tbmy8")
+
+[node name="PatchNotesMenu" type="PanelContainer" parent="." unique_id=1766969871]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PatchNotesMargins" type="MarginContainer" parent="PatchNotesMenu" unique_id=11098279]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PatchVBox" type="VBoxContainer" parent="PatchNotesMenu/PatchNotesMargins" unique_id=2020358542]
+layout_mode = 2
+
+[node name="PatchNotes" type="RichTextLabel" parent="PatchNotesMenu/PatchNotesMargins/PatchVBox" unique_id=1569998594]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Version 0.3.1:
+- Fixed leaderboard ordering. It now calculates bonuses.
+- Added new words to dictionary.
+- Added version number and patch notes button to main menu.
+- Rounded decimals in the summary screen to two decimal places."
+
+[node name="PatchBackButton" type="Button" parent="PatchNotesMenu/PatchNotesMargins/PatchVBox" unique_id=1309634647]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Back to Main Menu"
+
+[connection signal="pressed" from="Main/VBoxContainer/HBoxContainer/SingleplayerButton" to="." method="_on_singleplayer_button_pressed"]
+[connection signal="pressed" from="Main/VBoxContainer/HBoxContainer/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
+[connection signal="pressed" from="Main/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Main/PatchNotesButton" to="." method="_on_patch_notes_button_pressed"]
+[connection signal="pressed" from="MultiplayerMain/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="MultiplayerMain/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="MultiplayerMain/MultiplayerBackButton" to="." method="_on_multiplayer_back_button_pressed"]
+[connection signal="pressed" from="HostMenu/HostMenu/HostButtonHBox/HostBackButton" to="." method="_on_host_back_button_pressed"]
+[connection signal="pressed" from="HostMenu/HostMenu/HostButtonHBox/StartHostedGameButton" to="." method="_on_start_hosted_game_button_pressed"]
+[connection signal="pressed" from="JoinMenu/StartOptionsVBox/JoinButtonHBox/JoinBackButton" to="." method="_on_join_back_button_pressed"]
+[connection signal="pressed" from="JoinMenu/StartOptionsVBox/JoinButtonHBox/JoinGameButton" to="." method="_on_join_game_button_pressed"]
+[connection signal="pressed" from="GameConfigMenu/GameConfigVBox/ConfigButtonHBox/ConfigBackButton" to="." method="_on_config_back_button_pressed"]
+[connection signal="pressed" from="GameConfigMenu/GameConfigVBox/ConfigButtonHBox/ConfigConfirmButton" to="." method="_on_config_confirm_button_pressed"]
+[connection signal="pressed" from="WaitingRoom/VBoxContainer/WaitingRoomButtonHBox/WaitingRoomBackButton" to="." method="_on_waiting_room_back_button_pressed"]
+[connection signal="pressed" from="WaitingRoom/VBoxContainer/WaitingRoomButtonHBox/WaitingRoomStartButton" to="." method="_on_waiting_room_start_button_pressed"]
+[connection signal="pressed" from="PatchNotesMenu/PatchNotesMargins/PatchVBox/PatchBackButton" to="." method="_on_patch_back_button_pressed"]
+
+[editable path="Main/I"]
+[editable path="Main/X"]
+[editable path="Main/N"]
+[editable path="Main/E"]
+[editable path="Main/L"]
+[editable path="Main/O"]
+[editable path="Main/C"]

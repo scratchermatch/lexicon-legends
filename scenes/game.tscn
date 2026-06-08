@@ -1,0 +1,397 @@
+[gd_scene format=3 uid="uid://dk7172le6puyc"]
+
+[ext_resource type="Script" uid="uid://bc0g6bsindmg2" path="res://scripts/game.gd" id="1_vtaks"]
+[ext_resource type="Script" uid="uid://dn4asrlmfi27" path="res://scripts/current_word_label.gd" id="2_iywne"]
+[ext_resource type="Script" uid="uid://6avv788vcleu" path="res://scripts/info_label.gd" id="2_p57ef"]
+[ext_resource type="Script" uid="uid://vaqtprvr3m3u" path="res://scripts/letter_grid.gd" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://c0j7o1jbsdauh" path="res://scripts/found_words.gd" id="4_u5sy4"]
+[ext_resource type="Script" uid="uid://b2ytq6j2hik4u" path="res://scripts/score_label.gd" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://voxbjlnsr3yo" path="res://scripts/post_game_grid.gd" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://d0o0ymxfge4wo" path="res://scripts/score_panel.gd" id="8_0tnpc"]
+[ext_resource type="Script" uid="uid://l2djl1iigxlh" path="res://scripts/obscure_words_panel.gd" id="8_gee14"]
+[ext_resource type="Script" uid="uid://dlmp3uurmj5cg" path="res://scenes/leaderboard_menu.gd" id="10_vtaks"]
+
+[node name="Game" type="Control" unique_id=1066629805]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vtaks")
+
+[node name="GameMenu" type="HBoxContainer" parent="." unique_id=1444983739]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameAreaVBox" type="VBoxContainer" parent="GameMenu" unique_id=989121882]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoPanel" type="PanelContainer" parent="GameMenu/GameAreaVBox" unique_id=1797394557]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="InfoLabel" type="RichTextLabel" parent="GameMenu/GameAreaVBox/InfoPanel" unique_id=2031989296]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Words: 50/100		Bonus: [color=yellow]100*[/color] [color=green]50*[/color]		Time Remaining: 2:30"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("2_p57ef")
+
+[node name="CurrentWordPanel" type="PanelContainer" parent="GameMenu/GameAreaVBox" unique_id=1737021218]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="CurrentWordLabel" type="Label" parent="GameMenu/GameAreaVBox/CurrentWordPanel" unique_id=1346487237]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+script = ExtResource("2_iywne")
+
+[node name="LetterPanelContainer" type="PanelContainer" parent="GameMenu/GameAreaVBox" unique_id=1300039022]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="GridAspect" type="AspectRatioContainer" parent="GameMenu/GameAreaVBox/LetterPanelContainer" unique_id=1954868653]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GameMenu/GameAreaVBox/LetterPanelContainer/GridAspect" unique_id=84674289]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="LetterGrid" type="GridContainer" parent="GameMenu/GameAreaVBox/LetterPanelContainer/GridAspect/MarginContainer" unique_id=1460191671]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 4
+script = ExtResource("3_lbhrr")
+
+[node name="WordInfoVBox" type="VBoxContainer" parent="GameMenu" unique_id=523489568]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="GameMenu/WordInfoVBox" unique_id=1070211190]
+layout_mode = 2
+
+[node name="ScoreLabel" type="RichTextLabel" parent="GameMenu/WordInfoVBox/PanelContainer" unique_id=2093739640]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Score: 0"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("5_p57ef")
+
+[node name="WordListScroll" type="ScrollContainer" parent="GameMenu/WordInfoVBox" unique_id=1005579360]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="GameMenu/WordInfoVBox/WordListScroll" unique_id=1110026321]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="GameMenu/WordInfoVBox/WordListScroll/PanelContainer" unique_id=1618401176]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="FoundWords" type="RichTextLabel" parent="GameMenu/WordInfoVBox/WordListScroll/PanelContainer/MarginContainer" unique_id=1809705682]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+script = ExtResource("4_u5sy4")
+
+[node name="ScoreMenu" type="HBoxContainer" parent="." unique_id=403565069]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftVBox" type="VBoxContainer" parent="ScoreMenu" unique_id=1627337587]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameGridPanel" type="PanelContainer" parent="ScoreMenu/LeftVBox" unique_id=1336170068]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ScoreMenu/LeftVBox/GameGridPanel" unique_id=1176031027]
+layout_mode = 2
+
+[node name="PostGameAspectContainer" type="AspectRatioContainer" parent="ScoreMenu/LeftVBox/GameGridPanel/MarginContainer" unique_id=1866411366]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PostGameGrid" type="GridContainer" parent="ScoreMenu/LeftVBox/GameGridPanel/MarginContainer/PostGameAspectContainer" unique_id=1574149070]
+layout_mode = 2
+script = ExtResource("7_u5sy4")
+
+[node name="CommonWordsPanel" type="PanelContainer" parent="ScoreMenu/LeftVBox" unique_id=1054276046]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScoreMenu/LeftVBox/CommonWordsPanel" unique_id=355858982]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer" unique_id=249781879]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer/MarginContainer" unique_id=1259627942]
+layout_mode = 2
+
+[node name="CommonWordsTitle" type="Label" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=535614605]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Common Words:"
+horizontal_alignment = 1
+
+[node name="CommonWordsHBox" type="HBoxContainer" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1392716164]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CommonWords" type="RichTextLabel" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer/MarginContainer/VBoxContainer/CommonWordsHBox" unique_id=1926718915]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = " Not yet implemented
+because how do you tell if a word
+is common or not??"
+
+[node name="CommonWordPoints" type="RichTextLabel" parent="ScoreMenu/LeftVBox/CommonWordsPanel/ScrollContainer/MarginContainer/VBoxContainer/CommonWordsHBox" unique_id=1774623568]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3
+3
+3
+so many points"
+horizontal_alignment = 2
+
+[node name="RightVBox" type="VBoxContainer" parent="ScoreMenu" unique_id=131491005]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScorePanel" type="PanelContainer" parent="ScoreMenu/RightVBox" unique_id=1555760509]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("8_0tnpc")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScoreMenu/RightVBox/ScorePanel" unique_id=1448557926]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreMenu/RightVBox/ScorePanel/MarginContainer" unique_id=807808770]
+layout_mode = 2
+
+[node name="SummaryScoreLabel" type="RichTextLabel" parent="ScoreMenu/RightVBox/ScorePanel/MarginContainer/VBoxContainer" unique_id=313280913]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[b]Score: 700[/b]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="RichTextLabel" parent="ScoreMenu/RightVBox/ScorePanel/MarginContainer/VBoxContainer" unique_id=610457069]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Score: 700 / 1500
+Words: 80 / 150
+Bonus: [color=yellow]100 *[/color] [color=green]50 *[/color]
+Average Length: 5.4
+Average Points Per Word: 10
+Board Type: Regular"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="SummaryTimeLabel" type="Label" parent="ScoreMenu/RightVBox/ScorePanel/MarginContainer/VBoxContainer" unique_id=1040207820]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leaderboard In:"
+horizontal_alignment = 1
+
+[node name="ObscureWordsPanel" type="PanelContainer" parent="ScoreMenu/RightVBox" unique_id=1112552480]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+script = ExtResource("8_gee14")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel" unique_id=1850665965]
+layout_mode = 2
+
+[node name="ObscureWordsPanel" type="Label" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer" unique_id=2093413288]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Obscure  Words:"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer" unique_id=984283415]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer/ScrollContainer" unique_id=2143661753]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer/ScrollContainer/MarginContainer" unique_id=650762109]
+layout_mode = 2
+
+[node name="ObscureWordsHBox" type="HBoxContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1586386968]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ObscureWordsVBox" type="VBoxContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ObscureWordsHBox" unique_id=871032651]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ObscurePointsVBox" type="VBoxContainer" parent="ScoreMenu/RightVBox/ObscureWordsPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ObscureWordsHBox" unique_id=1104300787]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LeaderboardMenu" type="PanelContainer" parent="." unique_id=587642591]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_vtaks")
+
+[node name="MarginContainer" type="MarginContainer" parent="LeaderboardMenu" unique_id=1191753358]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeaderboardMenu/MarginContainer" unique_id=622092865]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LeaderboardMenu/MarginContainer/VBoxContainer" unique_id=1833631949]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaderboardVBox" type="VBoxContainer" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1931693839]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox" unique_id=1278179043]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer" unique_id=1855608180]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "1"
+
+[node name="Label2" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer" unique_id=2140113493]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PlayerName"
+
+[node name="Label3" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer" unique_id=1111907649]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 24
+text = "1000"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox" unique_id=762961656]
+layout_mode = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer2" unique_id=1803407542]
+layout_mode = 2
+size_flags_vertical = 4
+bbcode_enabled = true
+text = "Total Words: 86 [color=yellow]*[/color][color=green]*[/color]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Label" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer2" unique_id=1884781272]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "tatsd"
+
+[node name="Label2" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox/HBoxContainer2" unique_id=1707318253]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "    PlayerName"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LeaderboardMenu/MarginContainer/VBoxContainer/ScrollContainer/LeaderboardVBox" unique_id=474241548]
+layout_mode = 2
+text = "this is my tagline"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="LeaderboardFooter" type="HBoxContainer" parent="LeaderboardMenu/MarginContainer/VBoxContainer" unique_id=191787675]
+layout_mode = 2
+alignment = 1
+
+[node name="NextGameLabel" type="Label" parent="LeaderboardMenu/MarginContainer/VBoxContainer/LeaderboardFooter" unique_id=1779864564]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next Game in: 5"
+
+[connection signal="mouse_exited" from="GameMenu/GameAreaVBox/LetterPanelContainer/GridAspect/MarginContainer/LetterGrid" to="GameMenu/GameAreaVBox/LetterPanelContainer/GridAspect/MarginContainer/LetterGrid" method="_on_mouse_exited"]

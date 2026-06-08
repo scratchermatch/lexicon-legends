@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Lexicon Legend"
+run/main_scene="uid://b8fbvtwywp1ll"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+SignalBus="*uid://j1ebookij1ih"
+Multiplayer="*uid://cm7ktfuyd72ho"
+GameState="*uid://dpq2fln3sd7u1"
+MatchController="*uid://bk5sxrihn3hgh"
+Settings="*uid://cp0bbhncuhq4w"
+BoardGenerator="*uid://s8wolbryjklo"
+GameDictionary="*uid://btwcboqbik70y"
+
+[debug]
+
+gdscript/warnings/integer_division=0
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
