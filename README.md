@@ -1,1 +1,1 @@
-Lexicon Legends is a grid based word finding game, where users drag the board to create words. You can play either single or multiplayer.
+Lexicon Legends is a grid based word finding game, where users drag the board to create words. You can play either single or multiplayer. In multiplayer, all players will play the same board and compete to get the highest score. The game is customizable and allows for different length timers and different size boards.
